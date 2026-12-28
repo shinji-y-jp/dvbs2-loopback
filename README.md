@@ -75,59 +75,152 @@ Live test pattern exercised with the SDL dummy driver. Physical camera, visual G
 - Check camera formats with v4l2-ctl -d /dev/video0 --list-formats-ext (v4l-utils). The test pattern works without a camera. A different device number can be passed on the command line.
 - If the first GOP is incomplete, wait for the next keyframe. Stopping a pipe may print Broken pipe. If this happens during startup, check the preceding error.
 - To try the local build again after moving the folder, rebuild in a fresh extraction. Keep the .local directory with the application.
-# Build and Install gr-dvbs2
-
-```bash
-cd ~
-
-mkdir -p src
-cd ~/src
-
-git clone https://github.com/drmpeg/gr-dvbs2.git
-
-cd ~/src/gr-dvbs2
-
-mkdir -p build
-cd build
-
-cmake ..
-make -j$(nproc)
-
-sudo make install
-sudo ldconfig
-```
-
----
-
-# Build and Install gr-dvbs2rx
-
-```bash
-cd ~/src
-
-git clone https://github.com/igorauad/gr-dvbs2rx.git
-
-cd ~/src/gr-dvbs2rx
-
-git clone https://github.com/google/cpu_features.git
-
-```
-
-Build:
-
-```bash
-mkdir -p build
-cd build
-
-cmake ..
-
-make -j$(nproc)
-
-sudo make install
-sudo ldconfig
-```
-
----
 
 ## Licence
 
 GPL-3.0-or-later. See LICENSE. GNU Radio, gr-dvbs2rx and FFmpeg are separate dependencies and retain their own licences. Thanks to the GNU Radio, gr-dvbs2rx and FFmpeg developers.
+
+## Building gr-dvbs2 (Optional)
+## gr-dvbs2 のビルド手順（任意）
+
+The following instructions describe how to build
+Ron Economos' gr-dvbs2 transmitter module from source.
+
+Ron Economos氏によるDVB-S2送信モジュールの
+ソースコードからのビルド手順です。
+
+### 1. Install dependencies / 依存パッケージのインストール
+
+```bash
+sudo apt update
+sudo apt install -y git cmake build-essential \
+    gnuradio gnuradio-dev python3-dev pybind11-dev
+```
+
+### 2. Download and build / ダウンロードとビルド
+
+```bash
+cd ~
+git clone https://github.com/drmpeg/gr-dvbs2.git
+cd gr-dvbs2
+mkdir build
+cd build
+cmake ..
+make -j2
+sudo make install
+sudo ldconfig
+```
+
+### 3. Start GNU Radio Companion / 起動
+
+```bash
+gnuradio-companion
+```
+
+### Notes / 注意事項
+
+This module is optional for the command-line
+loopback test provided in this repository.
+
+The dvbs2-tx and dvbs2-rx applications are
+provided by Igor Freire's gr-dvbs2rx project.
+
+本リポジトリのコマンドラインによるループバック試験では、
+gr-dvbs2の追加インストールは必須ではありません。
+
+初めて試す方は、まずsetup.shを実行してください。
+
+Please check GNU Radio version compatibility
+before building.
+
+ビルド前にGNU Radioのバージョンとの互換性を
+確認してください。
+
+### Original repositories / 開発元
+
+- https://github.com/drmpeg/gr-dvbs2
+- https://github.com/igorauad/gr-dvbs2rx
+
+## Building gr-dvbs2rx (Required)
+## gr-dvbs2rx のビルド手順（必須モジュール）
+
+This project requires gr-dvbs2rx by Igor Freire.
+It provides both dvbs2-tx and dvbs2-rx applications.
+
+本プロジェクトでは Igor Freire氏の
+gr-dvbs2rx が必須です。
+送信・受信双方のアプリケーションを提供します。
+
+If setup.sh completes successfully, manual building
+is unnecessary.
+
+setup.sh が正常に完了した場合、
+以下の手動ビルドは不要です。
+
+### 1. Install dependencies / 依存パッケージ
+
+```bash
+sudo apt update
+sudo apt install -y \
+    git \
+    build-essential \
+    cmake \
+    doxygen \
+    gnuradio \
+    gnuradio-dev \
+    graphviz \
+    libsndfile1-dev \
+    libspdlog-dev \
+    pkg-config \
+    pybind11-dev \
+    python3-packaging \
+    python3-tk \
+    ffmpeg
+```
+
+### 2. Download / ダウンロード
+
+```bash
+cd ~
+git clone --recursive https://github.com/igorauad/gr-dvbs2rx.git
+cd gr-dvbs2rx
+```
+
+### 3. Build / ビルド
+
+```bash
+mkdir build
+cd build
+cmake ..
+make -j2
+```
+
+### 4. Test / テスト
+
+```bash
+ctest --output-on-failure
+```
+
+### 5. Install / インストール
+
+```bash
+sudo make install
+sudo ldconfig
+```
+
+### 6. Verification / 動作確認
+
+```bash
+dvbs2-tx --help
+dvbs2-rx --help
+```
+
+Both commands should display their help messages.
+
+両方のコマンドでヘルプが表示されることを
+確認してください。
+
+### Upstream repository / 開発元
+
+https://github.com/igorauad/gr-dvbs2rx
+
