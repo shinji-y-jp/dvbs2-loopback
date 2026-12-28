@@ -1,3 +1,6 @@
+<img width="1920" height="1080" alt="ループバック試験フローグラフ" src="https://github.com/user-attachments/assets/81aa09d7-4422-4c31-83bc-95b5f0bd1a8f" />
+
+
 # DVB-S2 Loopback
 
 Try DVB-S2 on a Linux laptop before buying an SDR. No radio, aerial, network stream or RF transmission. The software passes complex samples through a local pipe. This is a standalone experiment, independent of any transceiver GUI.
