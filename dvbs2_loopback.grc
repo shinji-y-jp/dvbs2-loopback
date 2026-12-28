@@ -1,0 +1,633 @@
+options:
+  parameters:
+    author: JE1BTA
+    catch_exceptions: 'True'
+    category: Custom
+    cmake_opt: ''
+    comment: ''
+    copyright: GPL-3.0-or-later; adapted from gr-dvbs2rx (Igor Freire et al.)
+    description: HEVC - TS - IQ - TS - HEVC. No RF. Based on Igor Freire gr-dvbs2rx
+      examples.
+    gen_cmake: 'On'
+    gen_linking: dynamic
+    generate_options: no_gui
+    hier_block_src_path: '.:'
+    id: dvbs2_loopback
+    max_nouts: '0'
+    output_language: python
+    placement: (0,0)
+    qt_qss_theme: ''
+    realtime_scheduling: ''
+    run: 'True'
+    run_command: '{python} -u {filename}'
+    run_options: run
+    sizing_mode: fixed
+    thread_safe_setters: ''
+    title: DVB-S2 Loopback | QPSK 3/4 | Pilot ON
+    window_size: (1000,1000)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [8, 4.0]
+    rotation: 0
+    state: enabled
+
+blocks:
+- name: camera
+  id: variable
+  parameters:
+    comment: ''
+    value: 'False'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [416, 12]
+    rotation: 0
+    state: enabled
+- name: duration_s
+  id: variable
+  parameters:
+    comment: ''
+    value: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [592, 12]
+    rotation: 0
+    state: enabled
+- name: save_ts
+  id: variable
+  parameters:
+    comment: ''
+    value: 'False'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [768, 12]
+    rotation: 0
+    state: enabled
+- name: sym_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: '333000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [240, 12]
+    rotation: 0
+    state: enabled
+- name: analog_agc_xx_0
+  id: analog_agc_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    gain: '1'
+    max_gain: '65536'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    rate: 1e-5
+    reference: '1'
+    type: complex
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [304, 604.0]
+    rotation: 0
+    state: enabled
+- name: dtv_dvb_bbheader_bb_0
+  id: dtv_dvb_bbheader_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    fecblocks: '168'
+    framesize1: FECFRAME_NORMAL
+    framesize2: FECFRAME_NORMAL
+    inband: INBAND_OFF
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    mode: INPUTMODE_NORMAL
+    rate1: C1_2
+    rate2: C1_3
+    rate3: C3_4
+    rate4: C1_5_MEDIUM
+    rate5: C1_4
+    rolloff: RO_0_20
+    standard: STANDARD_DVBS2
+    tsrate: '4000000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [448, 188.0]
+    rotation: 0
+    state: enabled
+- name: dtv_dvb_bbscrambler_bb_0
+  id: dtv_dvb_bbscrambler_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    framesize1: FECFRAME_NORMAL
+    framesize2: FECFRAME_NORMAL
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    rate1: C1_2
+    rate2: C1_3
+    rate3: C3_4
+    rate4: C1_5_MEDIUM
+    rate5: C1_4
+    standard: STANDARD_DVBS2
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [736, 196.0]
+    rotation: 0
+    state: enabled
+- name: dtv_dvb_bch_bb_0
+  id: dtv_dvb_bch_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    framesize1: FECFRAME_NORMAL
+    framesize2: FECFRAME_NORMAL
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    rate1: C1_2
+    rate2: C1_3
+    rate3: C3_4
+    rate4: C1_5_MEDIUM
+    rate5: C1_4
+    standard: STANDARD_DVBS2
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1016, 196.0]
+    rotation: 0
+    state: enabled
+- name: dtv_dvb_ldpc_bb_0
+  id: dtv_dvb_ldpc_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    constellation: MOD_OTHER
+    framesize1: FECFRAME_NORMAL
+    framesize2: FECFRAME_NORMAL
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    rate1: C1_2
+    rate2: C1_3
+    rate3: C3_4
+    rate4: C1_5_MEDIUM
+    rate5: C1_4
+    standard: STANDARD_DVBS2
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1320, 188.0]
+    rotation: 0
+    state: enabled
+- name: dtv_dvbs2_interleaver_bb_0
+  id: dtv_dvbs2_interleaver_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    constellation: MOD_QPSK
+    framesize: FECFRAME_NORMAL
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    rate1: C3_4
+    rate2: C1_5_MEDIUM
+    rate3: C1_4
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [440, 404.0]
+    rotation: 0
+    state: enabled
+- name: dtv_dvbs2_modulator_bc_0
+  id: dtv_dvbs2_modulator_bc
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    constellation: MOD_QPSK
+    framesize: FECFRAME_NORMAL
+    interpolation: INTERPOLATION_OFF
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    rate1: C3_4
+    rate2: C1_5_MEDIUM
+    rate3: C1_4
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [744, 396.0]
+    rotation: 0
+    state: enabled
+- name: dtv_dvbs2_physical_cc_0
+  id: dtv_dvbs2_physical_cc
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    constellation: MOD_QPSK
+    framesize: FECFRAME_NORMAL
+    goldcode: '0'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    pilots: PILOTS_ON
+    rate1: C3_4
+    rate2: C1_5_MEDIUM
+    rate3: C1_4
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1008, 388.0]
+    rotation: 0
+    state: enabled
+- name: dvbs2rx_bbdeheader_bb_0
+  id: dvbs2rx_bbdeheader_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    debug_level: '0'
+    framesize: normal
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    rate: 3/4
+    standard: DVB-S2
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1520, 836.0]
+    rotation: 0
+    state: enabled
+- name: dvbs2rx_bbdescrambler_bb_0
+  id: dvbs2rx_bbdescrambler_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    framesize: normal
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    rate: 3/4
+    standard: DVB-S2
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1272, 844.0]
+    rotation: 0
+    state: enabled
+- name: dvbs2rx_bch_decoder_bb_0
+  id: dvbs2rx_bch_decoder_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    debug_level: '0'
+    framesize: normal
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    outputmode: OM_MESSAGE
+    rate: 3/4
+    standard: DVB-S2
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1000, 860.0]
+    rotation: 0
+    state: enabled
+- name: dvbs2rx_ldpc_decoder_bb_0
+  id: dvbs2rx_ldpc_decoder_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    constellation: QPSK
+    debug_level: '0'
+    framesize: normal
+    infomode: INFO_OFF
+    max_trials: '25'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    outputmode: OM_MESSAGE
+    rate: 3/4
+    standard: DVB-S2
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [504, 876.0]
+    rotation: 0
+    state: enabled
+- name: dvbs2rx_plsync_cc_0
+  id: dvbs2rx_plsync_cc
+  parameters:
+    acm_vcm: 'False'
+    affinity: ''
+    alias: ''
+    comment: ''
+    debug_level: '0'
+    freq_est_period: '30'
+    gold_code: '0'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    multistream: 'False'
+    pls_filter_hi: '0x0'
+    pls_filter_lo: '0x20000000'
+    sps: '2'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1056, 588.0]
+    rotation: 0
+    state: enabled
+- name: dvbs2rx_rotator_cc_0
+  id: dvbs2rx_rotator_cc
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: Frequency Correction Block
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    phase_inc: '0'
+    tag_inc_update: 'True'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [536, 632.0]
+    rotation: 0
+    state: enabled
+- name: dvbs2rx_symbol_sync_cc_0
+  id: dvbs2rx_symbol_sync_cc
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    damping_factor: '1.0'
+    interp_method: INTERP_POLYPHASE
+    loop_bw: '0.001'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    n_subfilt: '128'
+    rolloff: '0.2'
+    rrc_delay: '5'
+    sps: '2'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [760, 596.0]
+    rotation: 0
+    state: enabled
+- name: dvbs2rx_xfecframe_demapper_cb_0
+  id: dvbs2rx_xfecframe_demapper_cb
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    constellation: QPSK
+    framesize: normal
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    rate: 3/4
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1448, 628.0]
+    rotation: 0
+    state: enabled
+- name: end_complex_iq
+  id: virtual_sink
+  parameters:
+    alias: ''
+    comment: ''
+    stream_id: complex_iq
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1648, 412.0]
+    rotation: 0
+    state: enabled
+- name: end_fec_bits
+  id: virtual_sink
+  parameters:
+    alias: ''
+    comment: ''
+    stream_id: fec_bits
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1664, 188.0]
+    rotation: 0
+    state: enabled
+- name: end_soft_bits
+  id: virtual_sink
+  parameters:
+    alias: ''
+    comment: ''
+    stream_id: soft_bits
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1728, 644.0]
+    rotation: 0
+    state: enabled
+- name: epy_block_0
+  id: epy_block
+  parameters:
+    _source_code: "import os\nimport numpy as np\nimport subprocess as sp\nfrom gnuradio\
+      \ import gr\n\nclass blk(gr.sync_block):\n    \"\"\"camera=False: moving test\
+      \ pattern. True: YUYV /dev/video0, 720p10.\"\"\"\n    def __init__(self, rate=333000,\
+      \ use_camera=False, seconds=0):\n        gr.sync_block.__init__(self, name='H.265\
+      \ / TS source', in_sig=None, out_sig=[np.uint8])\n        size, avg, peak, buf\
+      \ = {\n            333000: ('640:360','300k','330k','165k'),\n            125000:\
+      \ ('320:180','100k','115k','60k')\n        }[rate]\n        cmd = ['ffmpeg','-nostdin','-v','error']\n\
+      \        if use_camera:\n            cmd += ['-f','v4l2','-input_format','yuyv422','-video_size','1280x720',\n\
+      \                    '-framerate','10','-i','/dev/video0']\n        else:\n\
+      \            cmd += ['-re','-f','lavfi','-i','testsrc2=size=640x360:rate=10']\n\
+      \        if seconds > 0:\n            cmd += ['-t',str(seconds)]\n        self.cmd\
+      \ = cmd + ['-an','-vf','scale='+size,'-pix_fmt','yuv420p',\n            '-c:v','libx265','-preset','ultrafast','-tune','zerolatency',\n\
+      \            '-x265-params','pools=none:log-level=error:repeat-headers=1:keyint=10:scenecut=0',\n\
+      \            '-b:v',avg,'-maxrate',peak,'-bufsize',buf,'-muxrate',str(round(rate*48328/33282)),\n\
+      \            '-flush_packets','1','-f','mpegts','pipe:1']\n        self.proc\
+      \ = None\n\n    def start(self):\n        self.proc = sp.Popen(self.cmd, stdout=sp.PIPE)\n\
+      \        return True\n\n    def work(self, inputs, outputs):\n        out =\
+      \ outputs[0]\n        data = os.read(self.proc.stdout.fileno(),len(out))\n \
+      \       if not data:\n            return -1\n        out[:len(data)] = np.frombuffer(data,\
+      \ dtype=np.uint8)\n        return len(data)\n\n    def stop(self):\n       \
+      \ if self.proc:\n            self.proc.terminate()\n            try:\n     \
+      \           self.proc.wait(timeout=1)\n            except sp.TimeoutExpired:\n\
+      \                self.proc.kill()\n                self.proc.wait()\n      \
+      \      self.proc.stdout.close()\n        return True\n"
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    rate: sym_rate
+    seconds: duration_s
+    use_camera: camera
+  states:
+    _io_cache: '(''H.265 / TS source'', ''blk'', [(''rate'', ''333000''), (''use_camera'',
+      ''False''), (''seconds'', ''0'')], [], [(''0'', ''byte'', 1)], ''camera=False:
+      moving test pattern. True: YUYV /dev/video0, 720p10.'', [])'
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [144, 196.0]
+    rotation: 0
+    state: enabled
+- name: epy_block_1
+  id: epy_block
+  parameters:
+    _source_code: "import os\nimport subprocess as sp\nimport numpy as np\nfrom gnuradio\
+      \ import gr\n\nclass blk(gr.sync_block):\n    \"\"\"Show recovered video. Set\
+      \ save_ts=True to create a new received.ts instead.\"\"\"\n    def __init__(self,\
+      \ record=False):\n        gr.sync_block.__init__(self, name='TS / FFplay', in_sig=[np.uint8],\
+      \ out_sig=None)\n        self.record = record\n        self.proc = self.dest\
+      \ = None\n\n    def start(self):\n        if self.record:\n            self.dest\
+      \ = open('received.ts','xb')\n            print('Saving RX:',os.path.abspath('received.ts'))\n\
+      \        else:\n            self.proc = sp.Popen(['ffplay','-hide_banner','-loglevel','fatal','-autoexit',\n\
+      \                '-sync','video','-noframedrop','-window_title','DVB-S2 RX |\
+      \ RF OFF',\n                '-f','mpegts','-probesize','100000','-analyzeduration','1500000',\n\
+      \                '-i','pipe:0'], stdin=sp.PIPE)\n            self.dest = self.proc.stdin\n\
+      \        return True\n\n    def work(self, inputs, outputs):\n        try:\n\
+      \            return os.write(self.dest.fileno(),inputs[0].tobytes())\n     \
+      \   except BrokenPipeError:\n            return -1\n\n    def stop(self):\n\
+      \        if self.dest:\n            self.dest.close()\n        if self.proc:\n\
+      \            try:\n                self.proc.wait(timeout=1)\n            except\
+      \ sp.TimeoutExpired:\n                self.proc.kill()\n                self.proc.wait()\n\
+      \        return True\n"
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    record: save_ts
+  states:
+    _io_cache: ('TS / FFplay', 'blk', [('record', 'False')], [('0', 'byte', 1)], [],
+      'Show recovered video. Set save_ts=True to create a new received.ts instead.',
+      ['record'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1792, 860.0]
+    rotation: 0
+    state: enabled
+- name: interp_fir_filter_xxx_0
+  id: interp_fir_filter_xxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    interp: '1'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samp_delay: '0'
+    taps: firdes.root_raised_cosine(2,2*sym_rate,sym_rate,0.2,201)
+    type: ccf
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1304, 404.0]
+    rotation: 0
+    state: enabled
+- name: start_complex_iq
+  id: virtual_source
+  parameters:
+    alias: ''
+    comment: ''
+    stream_id: complex_iq
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [96, 628.0]
+    rotation: 0
+    state: enabled
+- name: start_fec_bits
+  id: virtual_source
+  parameters:
+    alias: ''
+    comment: ''
+    stream_id: fec_bits
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [144, 420.0]
+    rotation: 0
+    state: enabled
+- name: start_soft_bits
+  id: virtual_source
+  parameters:
+    alias: ''
+    comment: ''
+    stream_id: soft_bits
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [152, 924.0]
+    rotation: 0
+    state: enabled
+
+connections:
+- [analog_agc_xx_0, '0', dvbs2rx_rotator_cc_0, '0']
+- [dtv_dvb_bbheader_bb_0, '0', dtv_dvb_bbscrambler_bb_0, '0']
+- [dtv_dvb_bbscrambler_bb_0, '0', dtv_dvb_bch_bb_0, '0']
+- [dtv_dvb_bch_bb_0, '0', dtv_dvb_ldpc_bb_0, '0']
+- [dtv_dvb_ldpc_bb_0, '0', end_fec_bits, '0']
+- [dtv_dvbs2_interleaver_bb_0, '0', dtv_dvbs2_modulator_bc_0, '0']
+- [dtv_dvbs2_modulator_bc_0, '0', dtv_dvbs2_physical_cc_0, '0']
+- [dtv_dvbs2_physical_cc_0, '0', interp_fir_filter_xxx_0, '0']
+- [dvbs2rx_bbdeheader_bb_0, '0', epy_block_1, '0']
+- [dvbs2rx_bbdescrambler_bb_0, '0', dvbs2rx_bbdeheader_bb_0, '0']
+- [dvbs2rx_bch_decoder_bb_0, '0', dvbs2rx_bbdescrambler_bb_0, '0']
+- [dvbs2rx_ldpc_decoder_bb_0, '0', dvbs2rx_bch_decoder_bb_0, '0']
+- [dvbs2rx_ldpc_decoder_bb_0, llr_pdu, dvbs2rx_xfecframe_demapper_cb_0, llr_pdu]
+- [dvbs2rx_plsync_cc_0, '0', dvbs2rx_xfecframe_demapper_cb_0, '0']
+- [dvbs2rx_plsync_cc_0, rotator_phase_inc, dvbs2rx_rotator_cc_0, cmd]
+- [dvbs2rx_rotator_cc_0, '0', dvbs2rx_symbol_sync_cc_0, '0']
+- [dvbs2rx_symbol_sync_cc_0, '0', dvbs2rx_plsync_cc_0, '0']
+- [dvbs2rx_xfecframe_demapper_cb_0, '0', end_soft_bits, '0']
+- [epy_block_0, '0', dtv_dvb_bbheader_bb_0, '0']
+- [interp_fir_filter_xxx_0, '0', end_complex_iq, '0']
+- [start_complex_iq, '0', analog_agc_xx_0, '0']
+- [start_fec_bits, '0', dtv_dvbs2_interleaver_bb_0, '0']
+- [start_soft_bits, '0', dvbs2rx_ldpc_decoder_bb_0, '0']
+
+metadata:
+  file_format: 1
+  grc_version: 3.10.12.0
