@@ -75,6 +75,58 @@ Live test pattern exercised with the SDL dummy driver. Physical camera, visual G
 - Check camera formats with v4l2-ctl -d /dev/video0 --list-formats-ext (v4l-utils). The test pattern works without a camera. A different device number can be passed on the command line.
 - If the first GOP is incomplete, wait for the next keyframe. Stopping a pipe may print Broken pipe. If this happens during startup, check the preceding error.
 - To try the local build again after moving the folder, rebuild in a fresh extraction. Keep the .local directory with the application.
+# Build and Install gr-dvbs2
+
+```bash
+cd ~
+
+mkdir -p src
+cd ~/src
+
+git clone https://github.com/drmpeg/gr-dvbs2.git
+
+cd ~/src/gr-dvbs2
+
+mkdir -p build
+cd build
+
+cmake ..
+make -j$(nproc)
+
+sudo make install
+sudo ldconfig
+```
+
+---
+
+# Build and Install gr-dvbs2rx
+
+```bash
+cd ~/src
+
+git clone https://github.com/igorauad/gr-dvbs2rx.git
+
+cd ~/src/gr-dvbs2rx
+
+git clone https://github.com/google/cpu_features.git
+
+```
+
+Build:
+
+```bash
+mkdir -p build
+cd build
+
+cmake ..
+
+make -j$(nproc)
+
+sudo make install
+sudo ldconfig
+```
+
+---
 
 ## Licence
 
