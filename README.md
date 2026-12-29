@@ -8,6 +8,8 @@
 
 <img width="1366" height="768" alt="Screenshot From 2026-12-29 17-20-41" src="https://github.com/user-attachments/assets/82b2a836-f766-495b-b2a7-9b8a58df99e8" />
 
+<img width="1366" height="768" alt="Screenshot From 2026-12-30 06-47-59" src="https://github.com/user-attachments/assets/66a409f2-0048-49d1-bf30-0957c235d061" />
+
 
 # DVB-S2 Software Loopback
 
